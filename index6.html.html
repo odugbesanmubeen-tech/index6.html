@@ -1,0 +1,165 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Be My Val?</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
+        background-size: 800% 800%;
+        animation: gradientMove 15s ease infinite;
+      }
+
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .card {
+        text-align: center;
+        background: white;
+        padding: 50px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        position: relative;
+        z-index: 10;
+      }
+
+      h1 {
+        color: #d63384;
+        font-size: 32px;
+        margin-bottom: 40px;
+      }
+
+      button {
+        padding: 15px 35px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        position: absolute;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      #yesBtn {
+        background: #28a745;
+        color: white;
+        left: 40%;
+        top: 60%;
+      }
+
+      #noBtn {
+        background: #dc3545;
+        color: white;
+        left: 55%;
+        top: 60%;
+      }
+
+      .hearts {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        top: 0;
+        left: 0;
+        z-index: 1;
+      }
+
+      .heart {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 20px;
+        animation: float 8s linear infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) scale(1);
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.5);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hearts" id="hearts"></div>
+
+    <div class="card">
+      <h1>Timileyin, will you be my val? 💖</h1>
+    </div>
+
+    <button id="yesBtn" onclick="sayYes()">Yes</button>
+    <button id="noBtn">No</button>
+
+    <script>
+      // Floating hearts generator
+      const heartsContainer = document.getElementById("hearts");
+      for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+        heart.style.fontSize = 15 + Math.random() * 20 + "px";
+        heartsContainer.appendChild(heart);
+      }
+
+      // 1 km/h movement logic
+      const noBtn = document.getElementById("noBtn");
+      const speed = 1047; // pixels per second for ~1 km/h
+
+      let posX = window.innerWidth * 0.55;
+      let posY = window.innerHeight * 0.6;
+      let angle = Math.random() * 2 * Math.PI;
+
+      function moveButton(timestamp) {
+        if (!moveButton.lastTime) moveButton.lastTime = timestamp;
+        const delta = (timestamp - moveButton.lastTime) / 1000;
+        moveButton.lastTime = timestamp;
+
+        posX += Math.cos(angle) * speed * delta;
+        posY += Math.sin(angle) * speed * delta;
+
+        if (posX <= 0 || posX >= window.innerWidth - noBtn.offsetWidth) {
+          angle = Math.PI - angle;
+        }
+        if (posY <= 0 || posY >= window.innerHeight - noBtn.offsetHeight) {
+          angle = -angle;
+        }
+
+        noBtn.style.left = posX + "px";
+        noBtn.style.top = posY + "px";
+
+        requestAnimationFrame(moveButton);
+      }
+
+      function sayYes() {
+        document.body.innerHTML =
+          "<h1 style='font-size:50px;color:#d63384;text-align:center;'>She said YES!!! 🎉💘</h1>";
+      }
+
+      requestAnimationFrame(moveButton);
+    </script>
+  </body>
+</html>
